@@ -169,6 +169,35 @@ public function create(
 }
 
 /**
+ * Wandelt die WAV-Datei in das Format der Controller um (16 kHz, 16 Bit,
+ * mono) und ersetzt die Datei. Es gibt damit nur eine Datei pro Ansage.
+ */
+private function convertToControllerFormat(string $path): void
+{
+    $tmp = $path . '.tmp.wav';
+
+    $cmd = sprintf(
+        'ffmpeg -hide_banner -loglevel error -y -i %s -ac 1 -ar 16000 -c:a pcm_s16le -f wav %s 2>&1',
+        escapeshellarg($path),
+        escapeshellarg($tmp)
+    );
+
+    exec($cmd, $output, $returnCode);
+
+    if ($returnCode !== 0 || !is_file($tmp)) {
+        @unlink($tmp);
+        throw new RuntimeException(
+            'Die Ansage konnte nicht umgewandelt werden: ' . implode("\n", $output)
+        );
+    }
+
+    if (!rename($tmp, $path)) {
+        @unlink($tmp);
+        throw new RuntimeException('Die umgewandelte Ansage konnte nicht gespeichert werden.');
+    }
+}
+
+/**
  * Ansage aus der Datenbank löschen.
  *
  * Eine Ansage darf nicht gelöscht werden,
@@ -387,6 +416,12 @@ public function delete(int $id): void
             }
 
             /*
+             * Im Format der Controller speichern (16 kHz, 16 Bit, mono).
+             * Dann gibt es nur eine Datei pro Ansage.
+             */
+            $this->convertToControllerFormat($outputFile);
+
+            /*
              * WAV-Datei auslesen.
              */
             $wav = $this->readWavInfo(
@@ -442,7 +477,7 @@ public function createFromRecording(array $upload, string $title): int
         $audioDirectory . '/' . $filename;
 
     $cmd = sprintf(
-        'ffmpeg -y -i %s -ac 1 -ar 22050 -c:a pcm_s16le %s 2>&1',
+        'ffmpeg -y -i %s -ac 1 -ar 16000 -c:a pcm_s16le %s 2>&1',
         escapeshellarg($upload['tmp_name']),
         escapeshellarg($wavFile)
     );

@@ -9,6 +9,10 @@
 *.dump
 backups/
 
+# Python-Umgebung der Bridge
+bridge/venv/
+__pycache__/
+
 # Sicherungskopien
 *.bak
 *.bak*
@@ -26,3 +30,5 @@ logs/
 .DS_Store
 .idea/
 .vscode/
+!db/
+!db/**/*.sql
