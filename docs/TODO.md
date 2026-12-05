@@ -22,10 +22,10 @@ Offene Punkte, die bewusst aufgeschoben wurden. Bei Erledigung abhaken und in de
 - [ ] Button „Test abspielen“ je Controller (nach Bridge Stufe 2).
 
 ## Datenbank und Betrieb
-- [ ] Migrationen 001 und 002 auf der produktiven Datenbank einspielen, falls noch nicht geschehen (`data/migrations/`).
+- [ ] Migrationen 001 und 002 auf der produktiven Datenbank einspielen, falls noch nicht geschehen (`db/migrations/`).
 - [ ] Datenbank-Passwort aus `/etc/php/8.4/fpm/pool.d/www.conf` in eine eigene Datei auslagern (`ela-db.conf`, Rechte 640, root).
 - [ ] Backup-Skript für MariaDB (`mariadb-dump`, täglich per Cron, Aufbewahrung festlegen).
-- [ ] Zeitzonen: Timestamps bleiben UTC, Zeitpläne sind Berlin-Wandzeit. Bei neuen Zeitfeldern beachten (siehe Kommentar in `data/schema-mariadb.sql`).
+- [ ] Zeitzonen: Timestamps bleiben UTC, Zeitpläne sind Berlin-Wandzeit. Bei neuen Zeitfeldern beachten (siehe Kommentar in `db/schema-mariadb.sql`).
 
 ## Qualität
 - [ ] Browsertest der Seiten: Wizard Schritt 2 (Suche, Drag & Drop), COM-Server, Controller-Formular, Haltestellen-Zuordnung mit Ausgängen.
