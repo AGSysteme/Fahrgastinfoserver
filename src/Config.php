@@ -41,6 +41,12 @@ final class Config
         return self::env('ELA_SYSTEM_AUDIO_DIR', '/opt/ela/audio/system');
     }
 
+    /** Basis-URL, unter der die Controller Ansagen laden (nginx-Port 8080). */
+    public static function audioBaseUrl(): string
+    {
+        return self::env('ELA_AUDIO_BASE_URL', 'http://192.168.3.104:8080/audio');
+    }
+
     public static function audioDir(): string
     {
         return self::env('ELA_AUDIO_DIR', '/opt/ela/audio/announcements');

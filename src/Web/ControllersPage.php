@@ -70,7 +70,9 @@ final class ControllersPage extends Page
                     Config::systemAudioDir() . '/testdurchsage.wav'
                 );
 
-                $commands->queuePlay($controllerId, 0, [], $durationMs);
+                // Die Testdatei wird per URL mitgeliefert, falls der Controller sie nicht hat
+                $testUrl = Config::audioBaseUrl() . '/system/testdurchsage.wav';
+                $commands->queuePlay($controllerId, 0, [], $durationMs, $testUrl);
             }
 
             $this->redirect('/?page=controllers&action=commands&id=' . $controllerId);

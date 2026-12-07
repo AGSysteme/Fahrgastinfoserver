@@ -24,7 +24,7 @@ final class DeviceCommands
     /**
      * @param list<int> $pins  Ausgänge 1–16, leer = nur Audio
      */
-    public function queuePlay(int $controllerId, int $audioId, array $pins, int $durationMs): int
+    public function queuePlay(int $controllerId, int $audioId, array $pins, int $durationMs, ?string $url = null): int
     {
         if ($audioId < 0 || $audioId > 9999) {
             throw new RuntimeException('Ungültige Ansagen-ID.');
@@ -40,6 +40,9 @@ final class DeviceCommands
             'duration_ms' => $durationMs,
             'max_ms' => $durationMs + self::WATCHDOG_MARGIN_MS,
         ];
+        if ($url !== null && $url !== '') {
+            $payload['url'] = $url;
+        }
 
         return $this->insert($controllerId, 'play', $payload);
     }
